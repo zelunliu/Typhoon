@@ -174,7 +174,7 @@ void Typhoon::Init(uint64_t nItems, int nThreads, int keyType) {
 		uint64 sizeControl = sizeof(void*) * 256 + sizeof(*t->firstVisitStagger) * 256;
 		sizeControl = (sizeControl + wcLineBytes - 1) & ~(wcLineBytes - 1);		// round up in case wcLine is huge
 
-		t->stmp = (void**)_aligned_malloc(sizeControl + tmpBucketBytes, 4096); 
+		t->stmp = (void**)_aligned_malloc(sizeControl + tmpBucketBytes, max(wcLineBytes, 4096)); 
 		t->firstVisitStagger = (USHORT*)((void**)t->stmp + 256);
 		t->tmpBuckets = (void*)((char*)t->stmp + sizeControl);
 
